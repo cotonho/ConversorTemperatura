@@ -1,98 +1,97 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import {
+  StyleSheet, Text, TextInput,
+  TouchableOpacity, View, SafeAreaView
+} from 'react-native';
+import { Picker } from '@react-native-picker/picker';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function App() {
+  const [valor, setValor] = useState('');
+  const [de, setDe] = useState('Celsius');
+  const [para, setPara] = useState('Fahrenheit');
+  const [resultado, setResultado] = useState('');
+
+  const converter = () => {
+    const num = parseFloat(valor);
+    if (isNaN(num)) { setResultado('Valor inválido'); return; }
+
+    // Converte tudo para Celsius primeiro
+    let celsius;
+    if (de === 'Celsius')    celsius = num;
+    if (de === 'Fahrenheit') celsius = (num - 32) * 5 / 9;
+    if (de === 'Kelvin')     celsius = num - 273.15;
+
+    // Depois converte para a unidade de destino
+    let final;
+    if (para === 'Celsius')    final = celsius;
+    if (para === 'Fahrenheit') final = celsius * 9 / 5 + 32;
+    if (para === 'Kelvin')     final = celsius + 273.15;
+
+    setResultado(`${final.toFixed(2)} °${para[0]}`);
+  };
+
+  const unidades = ['Celsius', 'Fahrenheit', 'Kelvin'];
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaProvider style={styles.container}>
+      <Text style={styles.titulo}>Conversor de Temperatura</Text>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <TextInput
+        style={styles.input}
+        placeholder="Digite o valor"
+        keyboardType="numeric"
+        value={valor}
+        onChangeText={setValor}
+      />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <View style={styles.dropdownsRow}>
+        <View style={styles.dropdownBox}>
+          <Text style={styles.label}>De</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker selectedValue={de} onValueChange={setDe}>
+              {unidades.map(u => <Picker.Item key={u} label={u} value={u} />)}
+            </Picker>
+          </View>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={styles.seta}>→</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.dropdownBox}>
+          <Text style={styles.label}>Para</Text>
+          <View style={styles.pickerWrapper}>
+            <Picker selectedValue={para} onValueChange={setPara}>
+              {unidades.map(u => <Picker.Item key={u} label={u} value={u} />)}
+            </Picker>
+          </View>
+        </View>
+      </View>
+
+      <TouchableOpacity style={styles.botao} onPress={converter}>
+        <Text style={styles.botaoTexto}>Converter</Text>
+      </TouchableOpacity>
+
+      {resultado !== '' && (
+        <View style={styles.resultado}>
+          <Text style={styles.resultadoTexto}>Resultado: {resultado}</Text>
+        </View>
+      )}
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  container:      { flex: 1, backgroundColor: '#f0f4f8', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  titulo:         { fontSize: 24, fontWeight: 'bold', marginBottom: 32, color: '#1a1a2e' },
+  input:          { width: '100%', backgroundColor: '#fff', borderRadius: 10, padding: 14, fontSize: 18, marginBottom: 24, borderWidth: 1, borderColor: '#ccc' },
+  dropdownsRow:   { flexDirection: 'row', alignItems: 'center', width: '100%', marginBottom: 24 },
+  dropdownBox:    { flex: 1 },
+  label:          { fontSize: 14, fontWeight: '600', color: '#555', marginBottom: 4, textAlign: 'center' },
+  pickerWrapper:  { backgroundColor: '#fff', borderRadius: 10, borderWidth: 1, borderColor: '#ccc', overflow: 'hidden' },
+  seta:           { fontSize: 24, marginHorizontal: 8, color: '#4361ee', fontWeight: 'bold' },
+  botao:          { width: '100%', backgroundColor: '#4361ee', borderRadius: 10, padding: 14, alignItems: 'center' },
+  botaoTexto:     { color: '#fff', fontSize: 16, fontWeight: '600' },
+  resultado:      { marginTop: 24, padding: 16, backgroundColor: '#fff', borderRadius: 10, width: '100%', alignItems: 'center' },
+  resultadoTexto: { fontSize: 22, fontWeight: 'bold', color: '#4361ee' },
 });
