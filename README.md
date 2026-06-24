@@ -1,56 +1,56 @@
-# Welcome to your Expo app 👋
+# Conversor de Temperatura
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile desenvolvido com React Native e Expo como parte da disciplina de Programação para Dispositivos Móveis do curso de Ciência da Computação — UNIPAC Barbacena.
 
-## Get started
+## Sobre o App
 
-1. Install dependencies
+O Conversor de Temperatura permite converter valores entre as unidades **Celsius**, **Fahrenheit** e **Kelvin** de forma simples e intuitiva. O usuário seleciona a unidade de origem e de destino por meio de dois dropdowns, digita o valor e obtém o resultado instantaneamente.
 
-   ```bash
-   npm install
-   ```
+## Funcionalidades
 
-2. Start the app
+- Conversão entre Celsius, Fahrenheit e Kelvin em qualquer combinação
+- Seleção de unidades via Picker (dropdown nativo)
+- Validação de entrada para valores não numéricos
+- Interface limpa e responsiva
 
-   ```bash
-   npx expo start
-   ```
+## Tecnologias
 
-In the output, you'll find options to open the app in a
+- [React Native](https://reactnative.dev/)
+- [Expo](https://expo.dev/)
+- [@react-native-picker/picker](https://github.com/react-native-picker/picker)
+- [EAS Build](https://docs.expo.dev/build/introduction/)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Como rodar localmente
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+**Pré-requisitos:** Node.js e Expo Go instalado no celular.
 
 ```bash
-npm run reset-project
+# Clone o repositório
+git clone https://github.com/seu-usuario/ConversorTemperatura
+
+# Acesse a pasta
+cd ConversorTemperatura
+
+# Instale as dependências
+npm install
+
+# Inicie o projeto
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Escaneie o QR code com o Expo Go para visualizar no celular.
 
-### Other setup steps
+## Gerar o APK
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install -g eas-cli
+eas login
+eas build --platform android --profile preview
+```
 
-## Learn more
+## Disciplina
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Curso:** Ciência da Computação
+- **Disciplina:** Programação para Dispositivos Móveis
+- **Professor:** Prof. Rodrigo Fernandes dos Santos
+- **Instituição:** UNIPAC Barbacena
